@@ -1,0 +1,18 @@
+# macOS Finder metadata
+.DS_Store
+
+# Locally compiled application and test executables
+/smart-attendance
+/smart-attendance-tests
+/smart-attendance-prompt-tests
+/smart-attendance-console-tests
+*.o
+*.dSYM/
+
+# Development-only material; submit the written assessment document separately
+/docs/
+/tests/
+/evidence/demo-video/.gitkeep
+
+# Local editor settings
+.vscode/

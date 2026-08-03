@@ -44,38 +44,6 @@ choices keep navigation portable and easy to demonstrate. When input or output
 is redirected, colors, clearing, and pauses are automatically disabled so
 scripts remain deterministic and readable.
 
-## Test the Core Rules
-
-```bash
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun clang++ \
-  -std=c++17 -Wall -Wextra -Wpedantic -Iinclude \
-  tests/test_smart_attendance.cpp src/domain.cpp -o smart-attendance-tests
-./smart-attendance-tests
-```
-
-The test program is intentionally silent when every assertion succeeds.
-
-Test the reusable prompt behavior:
-
-```bash
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun clang++ \
-  -std=c++17 -Wall -Wextra -Wpedantic -Iinclude \
-  tests/test_prompts.cpp src/prompts.cpp -o smart-attendance-prompt-tests
-./smart-attendance-prompt-tests
-```
-
-Test the complete console workflow with redirected input and output:
-
-```bash
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun clang++ \
-  -std=c++17 -Wall -Wextra -Wpedantic -Iinclude \
-  tests/test_console.cpp src/console.cpp src/prompts.cpp src/domain.cpp \
-  -o smart-attendance-console-tests
-./smart-attendance-console-tests
-```
-
-All three test programs are intentionally silent when their assertions pass.
-
 ## Project Structure
 
 The project separates the reusable business rules from the terminal interface:
@@ -91,9 +59,6 @@ The project separates the reusable business rules from the terminal interface:
   prompt primitives.
 - `src/main.cpp` starts the application by combining the initial data and
   console workflow.
-- `tests/test_smart_attendance.cpp` tests the domain rules directly,
-  `tests/test_prompts.cpp` tests generic prompt behavior, and
-  `tests/test_console.cpp` tests a complete scripted application session.
 
 ## Sequence
 
